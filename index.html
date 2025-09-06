@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Spectra Market • Вход через Telegram</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0c111a;
+      --card:#101826;
+      --muted:#c2cce0;
+      --text:#f4f7ff;
+      --btn:#ffffff;
+      --btnText:#0e1420;
+      --btnGhost:#2b3447;
+      --radius:28px;
+      --shadow-lg: 0 12px 36px rgba(0,0,0,.45);
+      --shadow-sm: 0 6px 18px rgba(0,0,0,.25);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Helvetica Neue', Arial, 'Noto Sans';
+      background: radial-gradient(600px 400px at 80% 20%, rgba(55,88,202,.25), transparent 60%),
+                  radial-gradient(500px 380px at 10% 80%, rgba(17,167,255,.18), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+      display:grid; place-items:center; padding:32px;
+    }
+    .card{
+      position:relative; width:min(920px, 100%); min-height:340px;
+      background: var(--card);
+      border-radius: calc(var(--radius) + 4px);
+      box-shadow: var(--shadow-lg);
+      padding: 40px 44px 36px;
+      border: none;
+      overflow:hidden;
+    }
+    .header{ display:flex; align-items:center; gap:10px; margin-bottom:18px; font-weight:600; }
+    .header .dot{ width:22px; height:22px; border-radius:50%; display:grid; place-items:center; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.15)}
+    h1{ font-size:44px; line-height:1.15; margin:0 0 12px; letter-spacing:.2px; color:var(--text); }
+    p.lead{ margin:0 0 26px; color:var(--muted); max-width:60ch; font-size:17px; }
+    .actions{ display:flex; flex-wrap:wrap; gap:14px; margin-top:24px; }
+    .btn{ appearance:none; border:0; border-radius:14px; padding:14px 22px; font-weight:600; cursor:pointer; transition:.2s ease transform, .2s ease box-shadow, .2s ease background-color, .2s ease opacity; display:inline-flex; align-items:center; gap:10px; white-space:nowrap; }
+    .btn-primary{ background:var(--btn); color:var(--btnText); box-shadow: var(--shadow-sm); }
+    .btn-primary:hover{ transform: translateY(-1px); box-shadow: 0 12px 26px rgba(0,0,0,.35); }
+    .btn-ghost{ background:var(--btnGhost); color:var(--text); border:1px solid rgba(255,255,255,.14); }
+    .btn-ghost:hover{ background:#3b4760; transform: translateY(-1px); }
+    .fineprint{ margin-top:22px; color:#b2bed5; font-size:12.5px; }
+    @media (max-width: 640px){
+      .card{ padding:28px 22px 26px; border-radius:22px; }
+      h1{ font-size:30px; }
+      .actions{ gap:10px }
+      .btn{ width:100%; justify-content:center; }
+    }
+  </style>
+  <script>
+    // === Настройки клиента ===
+    // ВАЖНО: BOT_USERNAME нужно указать вручную, т.к. статический index.html не видит серверные env.
+    const AUTH_URL = '/api/auth/telegram';          // эндпоинт на сервере (Vercel Functions)
+    const BOT_USERNAME = 'YOUR_BOT_USERNAME_HERE';  // например: spectra_market_bot
+  </script>
+</head>
+<body>
+  <main class="card-wrap" aria-label="Вход через Telegram">
+    <section class="card" role="region">
+      <div class="header">
+        <span class="dot" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M21.44 2.56L2.93 9.35c-1.3.48-1.29 2.36.02 2.82l4.72 1.7 1.72 4.74c.46 1.28 2.33 1.3 2.81.01l6.82-18.51c.34-.93-.59-1.86-1.58-1.33z" fill="currentColor" opacity=".9"/>
+          </svg>
+        </span>
+        <span>Spectra Market</span>
+      </div>
+
+      <h1>Заходи через Telegram</h1>
+      <p class="lead">Моментальная авторизация без паролей. Мы получим только твои публичные данные Telegram (имя, юзернейм, аватар) — и создадим профиль.</p>
+
+      <div class="actions">
+        <button id="continueBtn" class="btn btn-primary" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M9.5 12.9l8.4-7.9c.3-.3.8 0 .7.4l-2.8 12.1c-.1.4-.6.6-.9.4l-3.3-2.5-2.2 2.1c-.2.2-.6.1-.7-.2l-.1-3.1-3.1-1.2c-.4-.1-.4-.7 0-.8l13-5.1" stroke="#0e1420" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Continue
+        </button>
+        <button class="btn btn-ghost" type="button" id="joinBtn">Join our Telegram Community</button>
+      </div>
+
+      <div id="status" class="fineprint" aria-live="polite"></div>
+      <div class="fineprint">Продолжая, вы соглашаетесь с Политикой конфиденциальности и Условиями сервиса.</div>
+    </section>
+  </main>
+
+  <script>
+    const btn = document.getElementById('continueBtn');
+    const joinBtn = document.getElementById('joinBtn');
+    const statusEl = document.getElementById('status');
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+
+    joinBtn?.addEventListener('click', () => {
+      const link = `https://t.me/${BOT_USERNAME}`;
+      if (tg) tg.openTelegramLink(link); else window.open(link, '_blank');
+    });
+
+    btn?.addEventListener('click', async () => {
+      try {
+        if (!tg) {
+          const startLink = `https://t.me/${BOT_USERNAME}?start=webapp`;
+          statusEl.textContent = 'Открой страницу внутри Telegram (через кнопку WebApp у бота).';
+          window.open(startLink, '_blank');
+          return;
+        }
+        tg.HapticFeedback?.impactOccurred('medium');
+        btn.disabled = true; btn.style.opacity = .7; statusEl.textContent = 'Создаём профиль…';
+
+        const initData = tg.initData;
+        const user = tg.initDataUnsafe?.user;
+
+        const res = await fetch(AUTH_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ initData })
+        });
+
+        if (!res.ok) throw new Error('Auth failed');
+        const data = await res.json();
+        statusEl.textContent = `Готово! Профиль ${user?.username ? '@'+user.username : (user?.first_name||'')} создан.`;
+        btn.textContent = 'Готово ✓';
+      } catch (e) {
+        console.error(e);
+        statusEl.textContent = 'Не удалось создать профиль. Попробуйте ещё раз.';
+        btn.disabled = false; btn.style.opacity = 1;
+      }
+    });
+  </script>
+</body>
+</html>
